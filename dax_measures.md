@@ -1,5 +1,10 @@
 # DAX Measures — Student Budget Tracker Dashboard
 
+> The Power BI `.pbix` that used these measures is lost. Every measure below is reproduced in DuckDB SQL in
+> [`dax_repro.py`](dax_repro.py) (tested in `tests/test_measures.py`), and their values on the synthetic data
+> are in [`docs/MEASURE_VALUES.md`](docs/MEASURE_VALUES.md). The review notes at the end list three measures
+> that do not compute what their description says.
+
 All measures are designed for a PowerBI data model with a single fact table `student_spending` and a date table generated via `CALENDARAUTO()`.
 
 ---
@@ -196,3 +201,39 @@ Days Until Budget Exceeded =
 - **Relationships:** Link `student_spending[date]` to `'Date'[Date]` (many-to-one).
 - **Formatting:** Apply currency format (`$#,##0.00`) to all monetary measures and percentage format (`0.0%`) to variance and share measures.
 - **Conditional Formatting:** Apply red/green color rules to `Budget Variance` and `MoM Spending Change` for at-a-glance status.
+
+---
+
+## Review notes (October 2026, found while reproducing the measures)
+
+1. **#10 Spending Forecast is not a linear forecast.** `LastMonth = MAXX(MonthlyData, [MonthTotal])` is the
+   *largest* month, not the most recent, and `Slope = (max - min) / (n - 1)` is never negative, so the measure
+   can only project spending upward. On the synthetic data it returns $2,298.23, while a least-squares trend
+   over the six months gives $2,083.43 (`spending_forecast` vs `spending_forecast_corrected` in `dax_repro.py`).
+   A corrected version (**untested in Power BI**; the Python equivalent is tested) using the Date table from
+   [`docs/POWERBI_REBUILD.md`](docs/POWERBI_REBUILD.md):
+
+   ```dax
+   Spending Forecast (Trend) =
+       VAR Months =
+           ADDCOLUMNS(
+               SUMMARIZE('Date', 'Date'[YearMonth]),
+               "Spend", [Total Spending]
+           )
+       VAR Spent = FILTER(Months, [Spend] > 0)
+       VAR Indexed = ADDCOLUMNS(Spent, "X", RANKX(Spent, 'Date'[YearMonth], , ASC))
+       VAR Fit = LINESTX(Indexed, [Spend], [X])
+       VAR Slope = SELECTCOLUMNS(Fit, "s", [Slope1])
+       VAR Intercept = SELECTCOLUMNS(Fit, "i", [Intercept])
+       RETURN Intercept + Slope * (COUNTROWS(Indexed) + 1)
+   ```
+
+2. **#2 and #3 use `student_spending[date].[MonthNo]`**, the month number without the year. On data spanning
+   more than 12 months, January of two different years would count as one month (burn rate too high) and as
+   one budget period (budget too low). The fixture in `tests/test_measures.py` demonstrates both. Fix: group by
+   `'Date'[YearMonth]` instead of `[MonthNo]`. (The six months of synthetic data are in one year, so the
+   published values are unaffected.)
+
+3. **#11 Days Until Budget Exceeded** divides by `DISTINCTCOUNT(student_spending[date])`, the days *with*
+   transactions, not elapsed calendar days, so the daily rate is overstated when some days have no spending.
+   With the synthetic data every month is over budget, so the measure is 0 in every month.

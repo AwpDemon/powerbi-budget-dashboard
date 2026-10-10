@@ -103,7 +103,8 @@ def main():
     ax.plot(forecast_idx, total_point, "s--", color="#e67e22", lw=2, label="Forecast (point)")
     ax.fill_between(forecast_idx, total_lo, total_hi, color="#e67e22", alpha=0.2, label="80% PI")
     # Budget line
-    monthly_budget = 2200
+    # Sum of the per-category monthly budgets in the data (was hard-coded to 2200).
+    monthly_budget = int(df.groupby("category")["budget_allocated"].max().sum())
     ax.axhline(monthly_budget, color="#c0392b", ls=":", lw=1.5, label=f"${monthly_budget} budget")
     ax.yaxis.set_major_formatter(mticker.StrMethodFormatter("${x:,.0f}"))
     ax.set_title(f"3-month spending forecast (Holt's + bootstrap residuals)", fontweight="bold")

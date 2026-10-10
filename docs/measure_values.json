@@ -1,0 +1,95 @@
+{
+  "period": "2025-07-01 to 2025-12-31 (synthetic)",
+  "whole_period": {
+    "total_spending": 12389.17,
+    "monthly_burn_rate": 2064.86,
+    "monthly_burn_rate_corrected": 2064.86,
+    "budget_allocated": 10410.0,
+    "budget_variance": 1979.17,
+    "budget_variance_pct": 19.0,
+    "avg_transaction": 25.97,
+    "spending_forecast_as_written": 2298.23,
+    "spending_forecast_corrected": 2083.43,
+    "transactions": 477
+  },
+  "category_share_pct": {
+    "Clothing": 5.8,
+    "Dining Out": 9.3,
+    "Entertainment": 6.8,
+    "Groceries": 16.0,
+    "Health": 4.1,
+    "Rent": 41.2,
+    "Subscriptions": 1.7,
+    "Textbooks": 4.5,
+    "Transportation": 5.8,
+    "Utilities": 4.8
+  },
+  "by_month": [
+    {
+      "month": "2025-07",
+      "total_spending": 2028.15,
+      "budget_allocated": 1735.0,
+      "budget_variance": 293.15,
+      "budget_variance_pct": 16.9,
+      "mom_change_pct": 0.0,
+      "cumulative_spending": 2028.15,
+      "avg_transaction": 25.67,
+      "days_until_budget_exceeded": 0.0
+    },
+    {
+      "month": "2025-08",
+      "total_spending": 2059.26,
+      "budget_allocated": 1735.0,
+      "budget_variance": 324.26,
+      "budget_variance_pct": 18.7,
+      "mom_change_pct": 1.5,
+      "cumulative_spending": 4087.41,
+      "avg_transaction": 26.4,
+      "days_until_budget_exceeded": 0.0
+    },
+    {
+      "month": "2025-09",
+      "total_spending": 2231.49,
+      "budget_allocated": 1735.0,
+      "budget_variance": 496.49,
+      "budget_variance_pct": 28.6,
+      "mom_change_pct": 8.4,
+      "cumulative_spending": 6318.9,
+      "avg_transaction": 25.36,
+      "days_until_budget_exceeded": 0.0
+    },
+    {
+      "month": "2025-10",
+      "total_spending": 1897.81,
+      "budget_allocated": 1735.0,
+      "budget_variance": 162.81,
+      "budget_variance_pct": 9.4,
+      "mom_change_pct": -15.0,
+      "cumulative_spending": 8216.71,
+      "avg_transaction": 24.33,
+      "days_until_budget_exceeded": 0.0
+    },
+    {
+      "month": "2025-11",
+      "total_spending": 2012.18,
+      "budget_allocated": 1735.0,
+      "budget_variance": 277.18,
+      "budget_variance_pct": 16.0,
+      "mom_change_pct": 6.0,
+      "cumulative_spending": 10228.89,
+      "avg_transaction": 28.34,
+      "days_until_budget_exceeded": 0.0
+    },
+    {
+      "month": "2025-12",
+      "total_spending": 2160.28,
+      "budget_allocated": 1735.0,
+      "budget_variance": 425.28,
+      "budget_variance_pct": 24.5,
+      "mom_change_pct": 7.4,
+      "cumulative_spending": 12389.17,
+      "avg_transaction": 26.03,
+      "days_until_budget_exceeded": 0.0
+    }
+  ]
+}

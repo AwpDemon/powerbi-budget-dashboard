@@ -16,7 +16,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
           cache: pip
 
       - name: Install deps
@@ -36,6 +36,15 @@ jobs:
 
       - name: Interactive HTML dashboard
         run: python build_dashboard.py
+
+      - name: Reproduce the 11 DAX measures
+        run: python reproduce_measures.py
+
+      - name: Measure tests (fixture + properties)
+        run: python -m pytest tests -v
+
+      - name: Generated data and measure values match the committed files
+        run: git diff --exit-code data/student_spending.csv docs/measure_values.json
 
       - name: Check outputs
         run: |

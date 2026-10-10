@@ -65,8 +65,13 @@ def generate_transactions() -> pd.DataFrame:
         ).days
 
         for category, (budget, avg, std, freq) in CATEGORIES.items():
-            # Vary frequency slightly each month
-            actual_freq = max(1, int(np.random.normal(freq, max(1, freq * 0.2))))
+            # Vary frequency slightly each month. Once-a-month bills (rent,
+            # utilities) happen exactly once; the old noise term could charge
+            # rent twice in a month.
+            if freq == 1:
+                actual_freq = 1
+            else:
+                actual_freq = max(1, int(np.random.normal(freq, max(1, freq * 0.2))))
 
             # Seasonal adjustments
             month_num = current.month
